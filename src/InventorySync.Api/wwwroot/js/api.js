@@ -11,7 +11,7 @@ export class ProblemError extends Error {
   }
 
   static async fromResponse(response) {
-    let payload = null;
+    let payload;
     try {
       payload = await response.json();
     } catch {
