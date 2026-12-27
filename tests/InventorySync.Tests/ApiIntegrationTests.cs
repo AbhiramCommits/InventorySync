@@ -11,6 +11,7 @@ using InventorySync.Infrastructure.Erp;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -269,6 +270,9 @@ public class ApiIntegrationTests
                 {
                     services.Remove(optionsDescriptor);
                 }
+
+                // EF Core 9 also keeps the UseSqlServer call from Program.cs as its own service.
+                services.RemoveAll<IDbContextOptionsConfiguration<SyncDbContext>>();
 
                 services.AddDbContext<SyncDbContext>(o => o.UseInMemoryDatabase(_databaseName));
 
